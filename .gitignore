@@ -1,0 +1,32 @@
+# Dependências e build
+node_modules/
+dist/
+build/
+.vercel/
+.wrangler/
+coverage/
+tmp/
+
+# Ambiente e segredos
+.env
+.env.*
+!.env.example
+
+# Notas fiscais reais (podem trazer CPF, nome e endereço) — nunca versionar
+**/fixtures/nfce-raw/
+
+# Obsidian: estado da janela e cache (a configuração em app.json é versionada)
+docs/.obsidian/workspace.json
+docs/.obsidian/workspace-mobile.json
+docs/.obsidian/cache
+docs/.trash/
+
+# Claude Code: preferências locais de cada máquina
+.claude/settings.local.json
+
+# Sistema operacional e editores
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json

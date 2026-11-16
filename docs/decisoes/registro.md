@@ -1,0 +1,40 @@
+# Registro de decisões
+
+Diário das decisões do projeto: o que foi decidido, **por quê** e o que foi descartado. Entrada nova no topo (modelo em [templates/decisao.md](../templates/decisao.md)). Para achar uma decisão, busque o assunto e leia só a entrada dela.
+
+---
+
+### 2026-11-15: Regras e convenções do Centavo, adaptadas
+- **Decisão:** o CestaBaixa segue o Centavo, não o centavo-mobile: [uso de IA](../arquitetura/uso-de-ia-no-desenvolvimento.md) (git no PC só com OK; na nuvem, push só na `claude/...` e PR em rascunho com assignee e label `claude`; co-autoria; PRs separados; sessão por tarefa), [convenções de git](../arquitetura/convencoes-de-git.md) (`develop` → `main`, squash no trabalho, merge comum e tag na release; tarefas híbridas `etapa-N.md` + Issues), [testes](../arquitetura/testes.md) (golden do parser, regressão), skills `checar-links` e `preparar-commit-e-pr`, regras de depuração e de saída de comando, processo congelado até o fim da Etapa 1 com retrospectiva por etapa. Repositório público.
+- **Motivo:** o Centavo é o projeto trabalhado de fato; o centavo-mobile é uma entrega rápida da faculdade. O porquê de cada regra está no [registro do Centavo](https://github.com/CaioQC/Centavo/blob/develop/docs/decisoes/registro.md) (2026-11-06 a 2026-11-15). Adaptações: dados bancários viram **notas fiscais reais** (inclusive URL do QR Code e chave de acesso); sem escopo de commit até haver código; "Etapa" no lugar de "Fase".
+- **Fora, por ora:** homologação e ensaio de release (até haver produção), ADRs, backlog no vault (tarefas direto nas Issues), subagentes (até haver código) e a nota de padrões de arquitetura (Etapa 1).
+- **Afeta:** `CLAUDE.md`, `README.md`, `.claude/skills/`, `.github/pull_request_template.md`, [roadmap](../roadmap/roadmap.md), [glossário](../produto/glossario.md), [início](../inicio.md), [questões em aberto](../produto/questoes-em-aberto.md)
+
+### 2026-11-15: Nome "CestaBaixa"
+- **Decisão:** o projeto se chama CestaBaixa; pasta e repositório `cestabaixa`.
+- **Motivo:** trocadilho com "cesta básica" que fala de preço, o diferencial do app; "dar baixa" também é riscar um item da lista. Em 2026-11-15 não havia app nem marca com o nome, e `cestabaixa.com.br`, `.app.br`, `.com` e `.app` estavam livres (consulta RDAP). O INPI não foi consultado.
+- **Alternativas descartadas:** "Cestou" (já existe um app brasileiro de lista de compras compartilhada com esse nome em `cestou.app.br`, e os domínios estão registrados); "Notinha", "Feira", "Despensa", "Troco" e "Pechincha" (sugestões que não foram escolhidas).
+- **Afeta:** `CLAUDE.md`, `README.md`, [início](../inicio.md), [questões em aberto](../produto/questoes-em-aberto.md)
+
+### 2026-11-15: Complemento do plano: compras sem nota e comparador de mercados
+- **Decisão:** do [complemento](../historico/complemento-comparador-e-compras-sem-nota.md), entram no MVP a fila de notas em contingência, o lançamento manual no checklist, a origem do preço (`nfce` / `manual`, o manual visível só para quem digitou) e a rede do mercado derivada do CNPJ. O comparador entra como **pessoal** (só as notas do próprio usuário, com vínculo confirmado). Base de preços da cidade, atacarejo, leitor de código de barras e OCR ficam para depois; scraping de encartes fica de fora. Detalhes em [compras sem nota](../fluxos/compras-sem-nota.md) e [comparador de mercados](../produto/comparador-de-mercados.md).
+- **Motivo:** sem EAN no DF, comparar redes diferentes depende de vínculo feito pelo usuário. A base da cidade depende de muitos usuários e de LGPD. Scraping é proibido na Vercel, pesado no Cloudflare grátis, raramente traz EAN e cada rede tem um layout.
+- **Alternativas descartadas:** tabela `historico_precos` separada (a compra manual vira uma nota com origem `manual`, e o histórico tem um caminho só); `cnpj` como chave primária de `stores` (mantém `id`, como nas outras tabelas).
+- **Afeta:** [captura da nota](../fluxos/captura-da-nota.md), [modelo de dados](../dominio/modelo-de-dados.md), [roadmap](../roadmap/roadmap.md), [questões em aberto](../produto/questoes-em-aberto.md)
+
+### 2026-11-15: TypeScript no front e no back
+- **Decisão:** o projeto inteiro é em TypeScript: o PWA, a API e o parser da SEFAZ. Framework e bibliotecas ficam para a Etapa 1.
+- **Motivo:** o PWA já é JavaScript; com uma linguagem só, os tipos (item da nota, mercado, lista) e a lógica de sincronização offline ficam num lugar. O back-end é pequeno (parser, gravação, comparação de preços) e não pede a estrutura do Spring. TypeScript também roda nos planos grátis da Cloudflare e da Vercel, e o estudo serve ao Centavo (AdonisJS).
+- **Alternativas descartadas:** Java/Spring (o Caio já é produtivo nele e o Jsoup é ótimo para HTML, mas seriam duas linguagens, e o Java não roda nas *serverless functions* grátis).
+- **Afeta:** [questões em aberto](../produto/questoes-em-aberto.md), `CLAUDE.md`
+
+### 2026-11-15: Primeiro fazer funcionar: sem monetização e sem depender do EAN
+- **Decisão:** a monetização fica adiada; o foco é o app funcionar. O item é identificado pelo **CNPJ do mercado + código interno** (regra 2 do [cruzamento](../fluxos/cruzamento-de-produtos.md)); o EAN entra quando vier, mas não é necessário. A comparação de preços vale dentro do mesmo mercado; entre mercados, só com vínculo confirmado pelo usuário.
+- **Motivo:** no DF, o EAN só está no XML ou na versão completa da página, que exigem login gov.br, certificado ou captcha ([captura da nota](../fluxos/captura-da-nota.md)). O código do mercado basta para o uso do Caio.
+- **Alternativas descartadas:** ler o XML com a senha gov.br do usuário (o app não deve pedir); depender do EAN para o catálogo global.
+- **Afeta:** [cruzamento](../fluxos/cruzamento-de-produtos.md), [monetização](../produto/monetizacao.md), [roadmap](../roadmap/roadmap.md), [questões em aberto](../produto/questoes-em-aberto.md)
+
+### 2026-11-15: Plano dividido num vault do Obsidian
+- **Decisão:** o plano único foi dividido em notas pequenas em `docs/`, no formato do Centavo (links Markdown relativos, kebab-case, registro de decisões, Mermaid). O texto original fica em [historico/plano-original.md](../historico/plano-original.md), só para consulta. O nome "Lista de Compras" e a pasta `lista-de-compras` são provisórios.
+- **Motivo:** cada sessão do Claude lê só a nota do assunto; o formato já funciona no Centavo. Processo mínimo: sem ADRs, agentes nem branches definidos antes de existir código (lição da revisão de processo do Centavo, também de 2026-11-15).
+- **Afeta:** [início](../inicio.md), `CLAUDE.md`
