@@ -14,7 +14,7 @@ Cada lugar responde a uma pergunta, e nada é duplicado.
 | Branch | Papel |
 |---|---|
 | `main` | Produção: a versão publicada. Só recebe PR. |
-| `develop` | Integração e **branch padrão** do GitHub. As sessões do Claude Code na nuvem partem dela. Só recebe PR. |
+| `develop` | Integração e **branch padrão** do GitHub. As sessões na nuvem partem dela. Só recebe PR. |
 | branches de trabalho | Criadas a partir da `develop`, uma por entrega. Nas sessões na nuvem, é a branch da sessão. |
 
 - **Trabalho:** branch a partir da `develop` → PR para a `develop`, com **squash** (um commit limpo por entrega).
@@ -33,7 +33,7 @@ Cada lugar responde a uma pergunta, e nada é duplicado.
 | `chore/` | manutenção: dependências, configuração |
 | `ci/` | pipeline da CI |
 
-- **Branches `claude/...`:** só existem nas sessões do Claude Code na nuvem, que recebem esse nome fixo e não seguem o formato ([uso de IA no desenvolvimento](uso-de-ia-no-desenvolvimento.md)).
+- **Branches de sessão na nuvem (ex.: `claude/...`):** só existem nas sessões na nuvem, que recebem nome próprio da ferramenta e não seguem o formato ([uso de IA no desenvolvimento](uso-de-ia-no-desenvolvimento.md)).
 
 ## Commits e títulos de PR
 - **Formato** ([Conventional Commits](https://www.conventionalcommits.org/pt-br/v1.0.0/)): `tipo: descrição`, em português. **Sem escopo** até existir código; o escopo entra quando a estrutura de pastas existir, e esta nota passa a listá-los.
@@ -61,5 +61,5 @@ O modelo em `.github/pull_request_template.md` é preenchido sozinho ao abrir o 
 - **Branch apagada automaticamente** depois do merge.
 - **Push protection** de segredos ligado.
 
-## Contribuições do Claude
-Branches `claude/...`, PRs em rascunho com a label `claude`, co-autoria e PRs separados: ver [uso de IA no desenvolvimento](uso-de-ia-no-desenvolvimento.md).
+## Contribuições de IA
+Branches de sessão na nuvem, PRs em rascunho, co-autoria e PRs separados: ver [uso de IA no desenvolvimento](uso-de-ia-no-desenvolvimento.md).

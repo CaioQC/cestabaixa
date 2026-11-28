@@ -15,6 +15,8 @@ Closes #
 - [ ] Notas afetadas pelo código atualizadas
 - [ ] Decisão nova registrada em `docs/decisoes/registro.md`
 
-<!-- Se algum commit deste PR tem co-autoria do Claude, a última linha desta descrição é:
-Co-Authored-By: Claude <noreply@anthropic.com> -->
+<!-- Se algum commit deste PR tem co-autoria de IA, a última linha desta descrição é a do modelo que escreveu:
+Co-Authored-By: Claude <noreply@anthropic.com>
+ou
+Co-Authored-By: Gemini <noreply@google.com> -->
 

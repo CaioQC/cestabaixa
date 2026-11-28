@@ -1,14 +1,14 @@
 // Confere os links das notas do projeto. Uso (na raiz do repositório):
-//   node .claude/skills/checar-links/checar-links.mjs            -> todas as notas
-//   node .claude/skills/checar-links/checar-links.mjs a.md b.md  -> só esses arquivos
+//   node .agents/skills/checar-links/checar-links.mjs            -> todas as notas
+//   node .agents/skills/checar-links/checar-links.mjs a.md b.md  -> só esses arquivos
 // Sai com código 1 se encontrar problema.
 import { readFileSync, existsSync, readdirSync, statSync } from 'node:fs'
 import { join, dirname, normalize, relative } from 'node:path'
 
 const ROOT = process.cwd()
 const SKIP_DIRS = new Set(['node_modules', '.git', '.obsidian', '.trash', 'templates'])
-const ROOT_FILES = ['CLAUDE.md', 'README.md']
-const DIRS = ['docs', '.claude', '.github']
+const ROOT_FILES = ['AGENTS.md', 'CLAUDE.md', 'README.md']
+const DIRS = ['docs', '.agents', '.github']
 
 // Exemplos de propósito nas notas: caminho/relativo.md, adr-09-....md, etapa-N.md
 const isPlaceholder = (t) => t.includes('...') || t.startsWith('caminho/') || /(^|\/)etapa-N\.md$/.test(t)
@@ -58,7 +58,7 @@ for (const file of files()) {
     }
 
     for (const s of spans) {
-      if (/^(docs|\.claude|\.github)\/\S+\.(md|json|mjs)$/.test(s) && !isPlaceholder(s) && !existsSync(s)) {
+      if (/^(docs|\.agents|\.github)\/\S+\.(md|json|mjs)$/.test(s) && !isPlaceholder(s) && !existsSync(s)) {
         report(file, n, 'caminho entre crases não existe', s)
       }
     }
