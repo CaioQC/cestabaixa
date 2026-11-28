@@ -41,6 +41,7 @@ Sem internet no caixa, o mercado imprime a nota com QR Code válido e a transmit
 - Se a SEFAZ disser que a chave **não foi encontrada**, a URL entra numa fila e a nota fica `pending_sefaz`. O app tenta de novo em segundo plano por **até 7 dias**, sem pedir para ler o cupom de novo, e então desiste avisando o usuário.
 - Se a chave for **inválida** (ex.: erro 205, dígito verificador do CNPJ, visto no DF), não entra na fila: o QR Code está errado ou foi mal lido.
 - Mecanismo da fila: um *Cron Trigger* (5 no Cloudflare grátis) ou nova tentativa quando o app abrir. Fica para a Etapa 2.
+- **QR Code lido sem internet no mercado (Etapa 3):** se o aparelho estiver offline na hora da leitura, a URL bruta entra numa fila local no IndexedDB e é enviada para a API assim que a conexão voltar.
 
 ## Plano B: recibo sem QR Code
 OCR local (ex.: Google ML Kit) ou foto enviada a um modelo multimodal (ex.: Gemini Flash) que devolve JSON estruturado. Riscos e escolha em [questões em aberto](../produto/questoes-em-aberto.md). Compras que não têm nota nenhuma: [compras sem nota](compras-sem-nota.md).

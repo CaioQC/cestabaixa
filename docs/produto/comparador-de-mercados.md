@@ -14,6 +14,7 @@ Os 8 primeiros dígitos do CNPJ (a raiz) identificam a empresa; as filiais mudam
 ## Depois do MVP
 - **Base de preços da cidade:** usar as notas (`nfce`, nunca `manual`) de todos os usuários. Depende de muitos usuários, dos vínculos valerem para todos ([questões em aberto](questoes-em-aberto.md)) e de LGPD (agregar e não expor onde nem quando cada pessoa comprou).
 - **Atacarejo:** a nota mostra a quantidade e o valor unitário cobrado, mas não a quantidade mínima do preço de atacado; uma nota só não basta. **Verificar** como o atacarejo registra na nota: preço de atacado direto ou preço de varejo com desconto.
+- **Compra dividida (opcional):** sugerir dividir a lista entre dois mercados próximos quando a economia superar um limiar configurado pelo usuário.
 
 ## Fora do plano
 - **Scraping de encartes e catálogos das redes:** a Vercel proíbe *scrapers*; no Cloudflare grátis esbarra nos 10 ms de CPU e nos 5 *Cron Triggers* ([hospedagem](../arquitetura/hospedagem-e-banco.md)); encarte quase nunca traz EAN; os sites têm termos de uso próprios; e cada rede tem um layout para manter.

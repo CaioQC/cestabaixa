@@ -22,6 +22,10 @@ Objetivo: funcionar 24/7 no 4G/5G, sem computador ligado em casa e sem pausa def
 
 > Limites e regras dos planos grátis mudam: conferir na documentação de cada um antes de escolher.
 
+## Opção C (a avaliar): Google Cloud Run + PostgreSQL
+- **API no Cloud Run (escala a zero):** sem o limite de 10 ms de CPU da Cloudflare e sem a restrição a *scrapers* da Vercel; pode usar créditos mensais de programa de desenvolvedor (ex.: US$ 10/mês no Google Developer Program).
+- **Banco PostgreSQL:** habilita busca textual aproximada (`pg_trgm`) para ajudar no vínculo de descrições curtas de cupom, além de indexação por CNPJ e EAN.
+
 ## Armazenamento
 - Cada item extraído ocupa ~350 bytes. Com ~500 MB (Neon grátis ou um banco D1 grátis), cabe o histórico de 20 usuários ativos por mais de 20 anos (estimativa do plano, sem contar índices).
 - **Nunca** salvar foto nem HTML bruto da SEFAZ: extrair em memória e gravar só texto e números limpos.

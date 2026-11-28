@@ -29,4 +29,12 @@ erDiagram
 | `itens_nota` | `receipt_items` | `raw_name` é o texto como veio da nota. |
 | (novo) | `product_links` | Vínculos memorizados do [cruzamento](../fluxos/cruzamento-de-produtos.md) (regras 2 e 3). |
 
-**Valores em centavos** (inteiros), como no Centavo, para não ter erro de arredondamento. Faltam no modelo a **lista de compras** em si e o **compartilhamento com a família** ([questões em aberto](../produto/questoes-em-aberto.md)).
+**Valores em centavos** (inteiros), como no Centavo, para não ter erro de arredondamento.
+
+## Rascunho em aberto: lista, família e campos extras
+Ainda **não decidido** ([questões em aberto](../produto/questoes-em-aberto.md)); serve de ponto de partida para a modelagem de compartilhamento e lista:
+- `workspaces` (ou `families`): `id`, `name`, `invite_code`, `created_at`
+- `workspace_members`: `workspace_id`, `user_id`, `role`
+- `shopping_lists`: `id`, `workspace_id`, `name`, `status`, `target_store_id`, `updated_at`
+- `shopping_list_items`: `id`, `list_id`, `product_id`, `custom_name`, `quantity`, `unit`, `is_checked`, `checked_price_cents`, `updated_at`
+- **Campos candidatos nas tabelas acima:** `discount_cents` em `receipts`; `lat` e `lng` em `stores` (para filtro por raio no comparador).

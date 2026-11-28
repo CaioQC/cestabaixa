@@ -6,9 +6,10 @@ O que ainda não foi decidido ou verificado. Ao decidir, registre em [decisões]
 1. **Estado da prova de conceito: DF.** Verificado em 2026-11-15 ([captura da nota](../fluxos/captura-da-nota.md)): a URL do QR Code não tem captcha nem login, mas a consulta pela chave digitada exige login gov.br com Cloudflare Turnstile. Falta testar com uma **nota real** (só foi testada uma chave inválida): confirmar que a página lista todos os itens com o código do mercado, e testar a partir de um servidor fora do Brasil, porque o portal está atrás da Cloudflare. Contornar captcha não é opção.
 
 ## Antes da Etapa 2
-2. **Opção A (Vercel + Neon) ou B (Cloudflare)** ([hospedagem](../arquitetura/hospedagem-e-banco.md)). Sem monetização, o Hobby da Vercel serve; os dois planos grátis cabem.
+2. **Opção A (Vercel + Neon), B (Cloudflare) ou C (Cloud Run + PostgreSQL)** ([hospedagem](../arquitetura/hospedagem-e-banco.md)). Sem monetização, os planos grátis/créditos cobrem o início:
    - **Vercel:** os guias de uso justo listam "Scrapers" como uso proibido em qualquer plano; a leitura da nota fica numa zona cinzenta. Só uso não comercial no Hobby (não importa enquanto não houver monetização).
    - **Cloudflare:** a consulta à SEFAZ sai de perto do usuário, ou seja, do Brasil. Os riscos são o limite de **10 ms de CPU** por requisição para o *parsing*, que a Etapa 1 precisa medir, e um banco D1 de no máximo **500 MB**.
+   - **Cloud Run + PostgreSQL:** evita o limite de CPU e a restrição de *scraper*, e libera `pg_trgm` no banco; depende de créditos mensais ou cota gratuita e tem *cold start*.
 3. **Login.** Como o usuário entra (e-mail com link mágico, Google, só um código de família?). Afeta o modelo de dados e a LGPD.
 4. **Vínculos de produto:** a confirmação "é o mesmo produto?" vale só para quem confirmou ou para todos? Para todos melhora o catálogo, mas um usuário pode errar e estragar o histórico dos outros. (Preço digitado à mão já ficou decidido: só o próprio usuário vê; ver [compras sem nota](../fluxos/compras-sem-nota.md).)
 
