@@ -14,7 +14,7 @@ O que ainda não foi decidido ou verificado. Ao decidir, registre em [decisões]
 
 ## Antes da Etapa 3
 5. **Compartilhamento com a família.** O plano cita como diferencial, mas não há modelo: lista compartilhada por link, grupo "família" com várias pessoas, notas e histórico também compartilhados? Faltam as tabelas da lista e dos membros.
-6. **Offline no iOS.** O Safari pode apagar dados de sites não instalados após alguns dias sem uso **(verificar)**. Sincronizar a lista assim que houver sinal resolve; a dúvida é como tratar conflito quando duas pessoas da família editam a mesma lista offline.
+6. **Offline: dados só no aparelho ou sincronizados?** Os contornos para o iPhone apagar dados estão na [plataforma](../arquitetura/plataforma-pwa.md) (instalar na tela de início, armazenamento persistente, sincronização, backup em arquivo). Falta decidir se a sincronização é obrigatória ou opcional, e como tratar conflito quando duas pessoas da família editam a mesma lista offline.
 7. **Plano B (sem QR Code).** OCR local ou modelo multimodal na nuvem? Mandar foto da nota para um serviço externo é enviar dado do usuário para terceiros: precisa constar na política de privacidade. Pode ficar fora do MVP.
 
 ## Antes da Etapa 4
