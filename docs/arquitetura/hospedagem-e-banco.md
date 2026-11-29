@@ -22,9 +22,12 @@ Objetivo: funcionar 24/7 no 4G/5G, sem computador ligado em casa e sem pausa def
 
 > Limites e regras dos planos grátis mudam: conferir na documentação de cada um antes de escolher.
 
-## Opção C (a avaliar): Google Cloud Run + PostgreSQL
-- **API no Cloud Run (escala a zero):** sem o limite de 10 ms de CPU da Cloudflare e sem a restrição a *scrapers* da Vercel; pode usar créditos mensais de programa de desenvolvedor (ex.: US$ 10/mês no Google Developer Program).
-- **Banco PostgreSQL:** habilita busca textual aproximada (`pg_trgm`) para ajudar no vínculo de descrições curtas de cupom, além de indexação por CNPJ e EAN.
+## Opção C (a avaliar): Google Cloud Run + PostgreSQL serverless
+Com o benefício de **US$ 10/mês em créditos no Google Cloud** (Google Developer Program via plano Google AI Pro), dá para manter uma arquitetura consistente na nuvem sem esbarrar nos limites das opções grátis puras — desde que evitando serviços cobrados por hora parada:
+- **API no Cloud Run (`southamerica-east1`, São Paulo):** IP brasileiro para consultar a SEFAZ sem bloqueio geográfico, sem o limite de 10 ms de CPU da Cloudflare e sem a restrição a *scrapers* da Vercel. Escala a zero e consome centavos/mês em baixo tráfego.
+- **Tarefas agendadas com Cloud Scheduler + Cloud Run Jobs:** substitui servidores 24/7 e filas com Redis; útil tanto para reprocessar a fila `pending_sefaz` quanto para jobs periódicos do projeto irmão (`comparador-de-precos`) dentro da mesma cota.
+- **Cuidado com o banco e filas no GCP:** **Cloud SQL** (~US$ 9–15/mês mesmo na menor instância `db-f1-micro`) e **Memorystore/Redis** (~US$ 30+/mês) ficam ligados 24/7 e estouram os US$ 10/mês sozinhos. Para sobrar crédito, o caminho é combinar **Cloud Run + PostgreSQL serverless externo grátis** (ex.: **Neon**, com `pg_trgm`) ou PostgreSQL em container numa VM `e2-micro` (*Always Free* em regiões dos EUA).
+- **Trava financeira:** configurar *Budget Alerts* no GCP (ex.: US$ 5, US$ 8 e US$ 10), lembrando que o alerta avisa mas não corta o serviço sozinho sem automação.
 
 ## Armazenamento
 - Cada item extraído ocupa ~350 bytes. Com ~500 MB (Neon grátis ou um banco D1 grátis), cabe o histórico de 20 usuários ativos por mais de 20 anos (estimativa do plano, sem contar índices).

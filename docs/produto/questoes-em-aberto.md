@@ -14,7 +14,7 @@ O que ainda não foi decidido ou verificado. Ao decidir, registre em [decisões]
 4. **Vínculos de produto:** a confirmação "é o mesmo produto?" vale só para quem confirmou ou para todos? Para todos melhora o catálogo, mas um usuário pode errar e estragar o histórico dos outros. (Preço digitado à mão já ficou decidido: só o próprio usuário vê; ver [compras sem nota](../fluxos/compras-sem-nota.md).)
 
 ## Antes da Etapa 3
-5. **Compartilhamento com a família.** O plano cita como diferencial, mas não há modelo: lista compartilhada por link, grupo "família" com várias pessoas, notas e histórico também compartilhados? Faltam as tabelas da lista e dos membros.
+5. **Compartilhamento com a família.** O plano cita como diferencial, mas ainda falta fechar o modelo (rascunho em [modelo de dados](../dominio/modelo-de-dados.md)): lista compartilhada por link ou grupo "família" (`workspace`), se notas e histórico também são compartilhados e o que acontece com as notas antigas quando alguém que já usava o app sozinho entra numa família existente (já decidido que `access_key` será única por família).
 6. **Offline: dados só no aparelho ou sincronizados?** Os contornos para o iPhone apagar dados estão na [plataforma](../arquitetura/plataforma-pwa.md) (instalar na tela de início, armazenamento persistente, sincronização, backup em arquivo). Falta decidir se a sincronização é obrigatória ou opcional, e como tratar conflito quando duas pessoas da família editam a mesma lista offline.
 7. **Plano B (sem QR Code).** OCR local ou modelo multimodal na nuvem? Mandar foto da nota para um serviço externo é enviar dado do usuário para terceiros: precisa constar na política de privacidade. Pode ficar fora do MVP.
 
