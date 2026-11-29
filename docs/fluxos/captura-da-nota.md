@@ -36,9 +36,10 @@ sequenceDiagram
 - **XML:** pelas regras nacionais (Ajuste SINIEF 19/2016 e NT 2021.003), o XML da NFC-e sempre tem `cEAN` e `cEANTrib` em cada item, com o GTIN ou o texto `SEM GTIN`. O DF não oferece download público do XML: a API da Infosimples entra com login (CPF e senha ou certificado digital) em `/documentosfiscais/consultar`, e relatos de outros estados dizem que baixar o XML exige certificado. Ler o XML exigiria a senha gov.br do usuário, o que o app não deve pedir.
 - **Ainda não testado:** a página de uma nota real (o que a versão simples mostra e se ela tem link para a completa), e se o portal, que fica atrás da Cloudflare, bloqueia requisições de servidores fora do Brasil.
 
-## Nota em contingência offline
+## Contingência e indisponibilidade da SEFAZ
 Sem internet no caixa, o mercado imprime a nota com QR Code válido e a transmite à SEFAZ depois: em geral em até 24 h, mas ela ainda pode ser autorizada fora do prazo (código 150). Fontes: [SEFAZ-PE](https://www.sefaz.pe.gov.br/Servicos/Nota-Fiscal-de-Consumidor-Eletronica/Paginas/contingencia.aspx), [fórum ACBr](https://www.projetoacbr.com.br/forum/topic/16267-nfce-e-conting%C3%AAncia-off-line/).
 - Se a SEFAZ disser que a chave **não foi encontrada**, a URL entra numa fila e a nota fica `pending_sefaz`. O app tenta de novo em segundo plano por **até 7 dias**, sem pedir para ler o cupom de novo, e então desiste avisando o usuário.
+- Se o portal da SEFAZ falhar temporariamente (**timeout ou HTTP 5xx**), a nota também vai para a fila de reprocessamento com **backoff exponencial** (com possibilidade futura de fallback recebendo o HTML pelo cliente, nunca contornando captcha).
 - Se a chave for **inválida** (ex.: erro 205, dígito verificador do CNPJ, visto no DF), não entra na fila: o QR Code está errado ou foi mal lido.
 - Mecanismo da fila: um *Cron Trigger* (5 no Cloudflare grátis) ou nova tentativa quando o app abrir. Fica para a Etapa 2.
 - **QR Code lido sem internet no mercado (Etapa 3):** se o aparelho estiver offline na hora da leitura, a URL bruta entra numa fila local no IndexedDB e é enviada para a API assim que a conexão voltar.
