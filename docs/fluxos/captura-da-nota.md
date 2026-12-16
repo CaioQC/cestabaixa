@@ -24,17 +24,19 @@ sequenceDiagram
 ```
 
 ## Cuidados
-- Mandar um `User-Agent` padrão de navegador para evitar bloqueio.
-- Cada estado tem um portal e um HTML diferentes: o parser é **um adaptador por estado**, começando pelo estado do Caio.
+- Mandar um `User-Agent` padrão de navegador nas UFs em que a API faz `GET` direto.
+- Cada estado tem um portal e um HTML diferentes: o parser é **um adaptador por estado** usando **`cheerio`**, começando pelo DF.
 - A página pode mostrar CPF e nome do consumidor: descartar na extração, nunca gravar.
+- Unidades variam além de `UN` e `KG` (na nota real do DF apareceram `Un`, `PC`, `Pt`, `La`, `Kg`, `Gf`, `Fr`): normalizar em texto curto, não em enum rígido.
 
-## Distrito Federal (verificado em 2026-11-15)
-- O QR Code aponta para `http://www.fazenda.df.gov.br/nfce/qrcode?p=<chave>|2|1|1|<hash>`, que redireciona para o visualizador em `ww1.receita.fazenda.df.gov.br/DecVisualizador/...`.
-- **Sem captcha e sem login nesse caminho.** Com uma chave inválida, tanto o navegador quanto o `curl` (com e sem `User-Agent`) receberam 200 e uma página de erro com o código da rejeição (ex.: 205, dígito verificador do CNPJ inválido). Não apareceu desafio da Cloudflare.
-- **A consulta pela chave digitada** (`/nfce/consulta`) leva para o portal de serviços da Receita do DF, com login gov.br e Cloudflare Turnstile. Ela não serve como entrada do app: só a URL do QR Code serve.
-- **Visualização completa:** a rota `DecVisualizador/NfceCompleta/<chave>` existe. Acessada direto, ela responde 403 com a mensagem "Proibido", que acontece "quando há a tentativa de acesso direto a página sem antes passar pelo CAPTCHA". As outras rotas testadas dão 404. Ou seja, a versão completa da nota fica atrás de captcha; não se sabe se quem chega pelo QR Code consegue abri-la.
-- **XML:** pelas regras nacionais (Ajuste SINIEF 19/2016 e NT 2021.003), o XML da NFC-e sempre tem `cEAN` e `cEANTrib` em cada item, com o GTIN ou o texto `SEM GTIN`. O DF não oferece download público do XML: a API da Infosimples entra com login (CPF e senha ou certificado digital) em `/documentosfiscais/consultar`, e relatos de outros estados dizem que baixar o XML exige certificado. Ler o XML exigiria a senha gov.br do usuário, o que o app não deve pedir.
-- **Ainda não testado:** a página de uma nota real (o que a versão simples mostra e se ela tem link para a completa), e se o portal, que fica atrás da Cloudflare, bloqueia requisições de servidores fora do Brasil.
+## Distrito Federal (validado com nota real em 2026-12-15)
+- **URL do QR Code e Turnstile:** em 2026-11-15 (chave inválida), `http://www.fazenda.df.gov.br/nfce/qrcode?p=...` devolvia erro 205 antes do captcha. Com uma **nota real** (testado em 2026-12-15), a URL redireciona para `https://ww1.receita.fazenda.df.gov.br/DecVisualizador/Nfce/Captcha?Chave=...` com **Cloudflare Turnstile** + botão *"Continuar consulta de NFC-e"*. Contornar captcha não é opção, logo a API não faz `GET` direto na SEFAZ-DF.
+- **Fluxo adotado no DF:** o app lê o QR Code e abre a URL no navegador do usuário; após passar pelo Turnstile, o usuário envia/compartilha o HTML para o CestaBaixa (via *Web Share Target*, upload de arquivo ou *Bookmarklet*), sem nenhuma requisição do servidor para a SEFAZ-DF.
+- **Visão resumida vs. NFC-e Detalhada:** após o Turnstile, a página resumida (`#collapse1`) lista todos os itens com código interno `(Cód: ...)`, `Qtde.` (ponto decimal), `UN`, `Vl. Unit.` e `Vl. Total` (vírgula decimal), sem EAN e só com desconto total no rodapé. Nessa mesma página há o botão *"Visualizar NFC-e Detalhada"*, que abre `DecVisualizador/NfceCompleta/<chave>?token=...` **sem login gov.br nem novo captcha**.
+- **Por que priorizar a NFC-e Detalhada:** todas as 8 abas vêm num único HTML bem estruturado (`<div class="sub-titulo">` + `<div class="campo-xml">`), trazendo **Nome Fantasia**, **Data de Emissão com `-03:00`**, **Código EAN Comercial/Tributável** (98,1% dos 160 itens da nota real; só itens `Kg` vieram como `SEM GTIN`), **NCM** (100%) e **Valor do Desconto por item** (essencial para o preço unitário real). A visão resumida fica como fallback.
+- **Consumidor:** fica isolado em `#collapse2` (resumida) e `#abaDestinatario` (detalhada), descartado no parser.
+- **Fixtures anonimizadas:** `fixtures/nfce/df-exemplo.html` (resumida) e `fixtures/nfce/df-detalhada-exemplo.html` (detalhada).
+- **Consulta pela chave digitada e XML:** `/nfce/consulta` continua exigindo login gov.br + Turnstile, e baixar o XML exige login/certificado — ambos seguem fora do app.
 
 ## Contingência e indisponibilidade da SEFAZ
 Sem internet no caixa, o mercado imprime a nota com QR Code válido e a transmite à SEFAZ depois: em geral em até 24 h, mas ela ainda pode ser autorizada fora do prazo (código 150). Fontes: [SEFAZ-PE](https://www.sefaz.pe.gov.br/Servicos/Nota-Fiscal-de-Consumidor-Eletronica/Paginas/contingencia.aspx), [fórum ACBr](https://www.projetoacbr.com.br/forum/topic/16267-nfce-e-conting%C3%AAncia-off-line/).

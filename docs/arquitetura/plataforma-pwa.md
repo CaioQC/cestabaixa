@@ -1,9 +1,10 @@
 # Plataforma: PWA, e Android depois
 
-**Escolha do plano:** PWA (Progressive Web App) para Android e iOS. Depois, um app Android empacotado a partir do mesmo código, para testes por APK e para a Play Store.
+**Escolha do plano:** PWA (Progressive Web App) em **Vite + React** como **SPA separada** (em monorepo com a API **AdonisJS 7** e cliente tipado **Tuyau**), atendendo Android e iOS ([decisão de 2026-11-30](../decisoes/registro.md)). Depois, um app Android empacotado a partir do mesmo build estático, para testes por APK e para a Play Store.
 
-## Por quê
+## Por quê (e por que SPA em vez de Inertia)
 - Um código só para Android e iOS.
+- **SPA pura vs. Inertia acoplado:** o módulo `@adonisjs/inertia` depende de resposta do servidor a cada troca de rota, o que quebraria a navegação sem sinal no mercado e impediria empacotar um bundle autônomo no Capacitor. Com SPA em `Vite + React` + `Tuyau`, mantém-se tipagem fim-a-fim com os Controllers/VineJS do AdonisJS 7 sem abrir mão do offline-first.
 - No iPhone, instala pelo Safari (*Compartilhar > Adicionar à Tela de Início*), sem a taxa anual de US$ 99 da Apple e sem certificado que expira.
 - Abre em tela cheia, acessa a câmera para ler o QR Code e atualiza na hora.
 
