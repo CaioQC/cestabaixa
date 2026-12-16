@@ -6,7 +6,7 @@ Toda a especificação está no vault do Obsidian em `docs/`. Comece por [docs/i
 
 ## Sobre o dono do projeto
 - Caio, dev **back-end** (Java/Spring). Conversa em **português**. Código em inglês; textos para o usuário e documentação em português.
-- **Stack: TypeScript no front e no back** (decisão de 2026-11-15). Framework e bibliotecas: a definir na Etapa 1. O Caio está aprendendo TypeScript; explique o que não for óbvio para quem vem do Java.
+- **Stack: TypeScript no front e no back** — API em **AdonisJS 7** e PWA em **Vite + React** (SPA em monorepo com **Tuyau**), banco **PostgreSQL (Neon)** e deploy no **Google Cloud Run** (decisão de 2026-11-30). O Caio está aprendendo TypeScript e esse ecossistema; explique o que não for óbvio para quem vem do Java/Spring.
 - As regras e convenções seguem as do **Centavo** (`Projetos/centavo`), adaptadas. Na dúvida sobre um processo que este repositório não cobre, consulte como o Centavo faz e pergunte antes de aplicar.
 
 ## Onde está cada assunto
