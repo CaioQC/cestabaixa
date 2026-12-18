@@ -25,7 +25,7 @@ Agentes de IA processam o contexto na nuvem, e a nota pode trazer CPF, nome e en
 ## Agentes
 Subagentes ficam para quando houver código para revisar. Candidatos, adaptados do Centavo, quando a Etapa 1 tiver o parser:
 - **`revisor-de-regras`:** aponta no diff violações das regras que pedem julgamento (centavos, datas, dado do consumidor gravado, origem do preço). Só leitura, uma vez por PR com código.
-- **`testador`:** testes Vitest das funções puras. No código escrito pelo Caio, só lista os casos que faltam e roda a suíte; escreve testes apenas no código gerado pela IA ou num PR próprio de cobertura.
+- **`testador`:** testes no Japa das funções puras. No código escrito pelo Caio, só lista os casos que faltam e roda a suíte; escreve testes apenas no código gerado pela IA ou num PR próprio de cobertura.
 
 O que dá para checar por máquina vai para lint e CI; o agente é para o que pede julgamento.
 
