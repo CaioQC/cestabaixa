@@ -6,11 +6,14 @@ build/
 .wrangler/
 coverage/
 tmp/
+.turbo/
+*.log
 
 # Ambiente e segredos
 .env
 .env.*
 !.env.example
+!.env.test
 
 # Notas fiscais reais (podem trazer CPF, nome e endereço) — nunca versionar
 **/fixtures/nfce-raw/

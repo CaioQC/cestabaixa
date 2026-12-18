@@ -2,7 +2,7 @@
 
 Stack enxuta, concentrada no que é arriscado no CestaBaixa: a leitura da nota, os valores e as datas. Modelo do Centavo. O porquê está no [registro de decisões](../decisoes/registro.md).
 
-- **Vitest** (proposta para a Etapa 1, junto com o TypeScript) para as funções puras: parser da página da SEFAZ, conversão para centavos, [cruzamento de produtos](../fluxos/cruzamento-de-produtos.md) e comparação de preços. Data e hora congeladas com o relógio falso (`vi.setSystemTime`), para os testes de mês não dependerem do dia em que rodam.
+- **Japa** (nativo do AdonisJS 7) para o back-end e as funções puras: parser da página da SEFAZ, conversão para centavos, [cruzamento de produtos](../fluxos/cruzamento-de-produtos.md) e comparação de preços. Data e hora controladas por parâmetro (`now: Date`) ou `@sinonjs/fake-timers`, para os testes de mês não dependerem do dia em que rodam.
 - **Teste "golden" do parser:** uma página da SEFAZ **anonimizada** (`fixtures/nfce/`) entra, e o JSON extraído é comparado com o esperado, guardado em arquivo. Cada estado e cada formato novo de página ganha uma fixture. A página bruta fica em `fixtures/nfce-raw/`, fora do git ([uso de IA](uso-de-ia-no-desenvolvimento.md)).
 - **Sem rede nos testes:** a SEFAZ é substituída pelas fixtures; nenhum teste depende do portal estar no ar.
 - **Front (PWA):** sem teste automatizado no começo; a regra que importa mora nas funções puras, e a tela é testada à mão.
@@ -27,7 +27,7 @@ Stack enxuta, concentrada no que é arriscado no CestaBaixa: a leitura da nota, 
 Todo bug corrigido ganha um teste que impede que ele volte.
 1. **O teste vem antes da correção e precisa falhar sem ela.** Isso prova que ele pega o bug.
 2. **Teste e correção no mesmo PR** (`fix/`).
-3. **Na camada mais baixa que reproduz o bug:** de preferência uma função pura no Vitest.
+3. **Na camada mais baixa que reproduz o bug:** de preferência uma função pura no Japa.
 4. **O teste cita a Issue,** por exemplo `it('lê item com desconto no total (#12)')`.
 5. **Bug causado por uma nota real:** a página anonimizada entra nas fixtures do teste golden.
 6. **Exceção:** se o bug não puder ser testado automaticamente (ex.: só visual), o PR explica por quê.

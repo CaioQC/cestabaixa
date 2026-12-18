@@ -4,6 +4,12 @@ Diário das decisões do projeto: o que foi decidido, **por quê** e o que foi d
 
 ---
 
+### 2026-12-17: AdonisJS 7 e Japa no back-end desde a Etapa 1
+- **Decisão:** iniciar o código já com o scaffold do **AdonisJS 7** (`apps/backend/`) e adotar o **Japa** como runner de testes do back-end (no lugar do Vitest), mantendo o front-end (PWA) sem testes automatizados no MVP.
+- **Motivo:** evita manter dois runners no back-end e já aproveita a configuração nativa do AdonisJS 7 (TypeScript, ESLint, Japa e integração futura com IoC, HTTP e Lucid nas Etapas 2–4); para datas em funções puras, usa-se injeção do relógio (`now: Date`) ou `@sinonjs/fake-timers`.
+- **Alternativas descartadas:** pacote TS isolado com Vitest na Etapa 1 seguido de migração ou convivência com Japa na Etapa 2.
+- **Afeta:** [testes](../arquitetura/testes.md), [Etapa 1](../roadmap/etapa-1.md), [uso de IA](../arquitetura/uso-de-ia-no-desenvolvimento.md)
+
 ### 2026-12-15: Captura no DF via importação do usuário (Turnstile) e parser com `cheerio`
 - **Decisão:** manter um adaptador por UF usando **`cheerio`** como parser HTML em TypeScript. UFs sem captcha seguem com `GET` pela API; no **DF**, onde a URL do QR Code real exige Cloudflare Turnstile, o usuário abre a nota no próprio navegador, passa pelo desafio e envia o HTML para o app (*Web Share Target*, upload ou *Bookmarklet*), priorizando a **NFC-e Detalhada** (com fallback para a resumida).
 - **Motivo:** teste com nota real de 160 itens em 2026-12-15 provou que chaves válidas no DF redirecionam para `DecVisualizador/Nfce/Captcha` (Turnstile), mas após o desafio a **NFC-e Detalhada** abre sem login gov.br e entrega todas as abas num único HTML — com 98,1% dos itens com EAN/GTIN, 100% com NCM, Nome Fantasia e desconto por item (soma exata no centavo). `cheerio` é o paralelo direto ao Jsoup, com HTML5 (`parse5`) e tipagem TS nativa.

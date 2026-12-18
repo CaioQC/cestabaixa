@@ -6,11 +6,11 @@ Todos os critérios abaixo seguem as regras de código do `AGENTS.md` (TypeScrip
 
 ---
 
-## História 1 — Setup TypeScript, Vitest, lint e CI
-Preparar a base do repositório com TypeScript (`strict: true`), Vitest, `cheerio`, lint/typecheck, contrato `NfceParser` (padrão Adapter por UF) e pipeline de CI no GitHub Actions.
+## História 1 — Setup AdonisJS 7, Japa, lint e CI
+Preparar a base do repositório com AdonisJS 7 em `apps/backend/`, TypeScript (`strict: true`), Japa, `cheerio`, lint/typecheck, contrato `NfceParser` (padrão Adapter por UF) e pipeline de CI no GitHub Actions.
 
 ### Critérios de aceite
-- **Dado** o repositório clonado localmente, **quando** rodar o comando de instalação e testes (`npm test` / `pnpm test`), **então** o Vitest executa sem erros e o typecheck (`tsc --noEmit`) passa em modo estrito (`strict: true`).
+- **Dado** o repositório clonado localmente, **quando** rodar o comando de instalação e testes (`npm test` / `node ace test`), **então** o Japa executa sem erros (sem depender de banco ou rede) e o typecheck (`tsc --noEmit`) passa em modo estrito (`strict: true`).
 - **Dado** qualquer push ou Pull Request para `develop` ou `main`, **quando** o workflow de CI rodar no GitHub Actions, **então** executa lint, typecheck e testes automatizados sem acessar a rede externa.
 - **Dado** o contrato `NfceParser`, **quando** um novo estado for adicionado no futuro, **então** basta implementar a interface do adaptador sem alterar o domínio ou o formato de saída.
 
