@@ -5,7 +5,8 @@ build/
 .vercel/
 .wrangler/
 coverage/
-tmp/
+**/tmp/*
+!**/tmp/.gitkeep
 .turbo/
 *.log
 
